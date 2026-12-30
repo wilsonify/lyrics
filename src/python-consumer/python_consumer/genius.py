@@ -4,7 +4,7 @@ import bs4
 import os
 from collections import defaultdict
 
-TOKEN = "2PtHXnbMH-EAIrKUGitGgN2Edg1lmsLwjvU0jDaETseU8vCPdnxhV0AyslIW_vxD"
+TOKEN = os.environ["GENIUS_TOKEN"]
 
 
 def genius_get_artists(artist_name):
@@ -68,7 +68,10 @@ def genius_get_lyrics(song_url):
     try:
         response = requests.get(song_url)
         soup = bs4.BeautifulSoup(response.text, "lxml")
-        return soup.find("lyrics").text.strip()
+        lyrics = soup.find("lyrics")
+        if lyrics is None:
+            raise ValueError("lyrics element not found")
+        return lyrics.text.strip()
     except:
         print(
             "cannot find lyrics. usage: genius_get_lyrics(song_url) returns lyrics as unicode string"

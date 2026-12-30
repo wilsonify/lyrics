@@ -54,12 +54,22 @@ def loss_function(real, pred):
     mask = tf.cast(mask, dtype=loss_.dtype)
     loss_ *= mask
 
-    return tf.reduce_mean(loss_)
+    return tf.reduce_mean(loss_, axis=None)
 
 
 @tf.function
 @tf.autograph.experimental.do_not_convert
-def train_step(inp, targ, enc_hidden):
+def train_step(
+    inp,
+    targ,
+    enc_hidden,
+    encoder,
+    decoder,
+    loss_function,
+    optimizer,
+    target_lang,
+    batch_size,
+):
     loss = 0
 
     with tf.GradientTape() as tape:
@@ -67,7 +77,7 @@ def train_step(inp, targ, enc_hidden):
 
         dec_hidden = enc_hidden
 
-        dec_input = tf.expand_dims([spa_lang.word_index["<start>"]] * BATCH_SIZE, 1)
+        dec_input = tf.expand_dims([target_lang.word_index["<start>"]] * batch_size, 1)
 
         for t in range(1, targ.shape[1]):
             predictions, dec_hidden, _ = decoder(dec_input, dec_hidden, enc_output)  # passing enc_output to the decoder
@@ -235,7 +245,13 @@ if __name__ == "__main__":
             batch_loss = train_step(
                 inp=english,
                 targ=spanish,
-                enc_hidden=enc_hidden
+                enc_hidden=enc_hidden,
+                encoder=encoder,
+                decoder=decoder,
+                loss_function=loss_function,
+                optimizer=optimizer,
+                target_lang=spa_lang,
+                batch_size=BATCH_SIZE,
             )
             total_loss += batch_loss
 

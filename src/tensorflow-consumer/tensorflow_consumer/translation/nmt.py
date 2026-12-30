@@ -304,7 +304,7 @@ def loss_function(real, pred, loss_object):
     mask = tf.cast(mask, dtype=loss_.dtype)
     loss_ *= mask
 
-    return tf.reduce_mean(loss_)
+    return tf.reduce_mean(loss_, axis=None)
 
 
 @tf.function
@@ -474,7 +474,7 @@ def download_data():
     os.makedirs(DATA_DIR, exist_ok=True)
     path_to_zip = tf.keras.utils.get_file(
         fname=os.path.join(DATA_DIR, "spa-eng.zip"),
-        origin="http://storage.googleapis.com/download.tensorflow.org/data/spa-eng.zip",
+        origin="https://storage.googleapis.com/download.tensorflow.org/data/spa-eng.zip",
         extract=True,
     )
     logging.info("done downloading dataset")

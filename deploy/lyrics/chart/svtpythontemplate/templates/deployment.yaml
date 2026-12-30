@@ -12,6 +12,7 @@ spec:
         app: "{{ .Chart.Name }}-selector"
         version: "current"
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: "{{ .Chart.Name }}"
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -27,6 +28,12 @@ spec:
             path: /
             port: {{ .Values.service.servicePort }}
         resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+            ephemeral-storage: 1Gi
+          limits:
+            memory: 512Mi
         env:
         - name: PORT
           value: "{{ .Values.service.servicePort }}"

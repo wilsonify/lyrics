@@ -1,6 +1,6 @@
 document.querySelectorAll(".use-termynal").forEach(node => {
     node.style.display = "block";
-    new Termynal(node, {
+    node.termynal = new Termynal(node, {
         lineDelay: 500
     });
 });
@@ -26,7 +26,7 @@ function createTermynals() {
                             isBlankSpace = false;
                         }
                     });
-                    dataValue = {};
+                    let dataValue = {};
                     if (isBlankSpace) {
                         dataValue["delay"] = 0;
                     }

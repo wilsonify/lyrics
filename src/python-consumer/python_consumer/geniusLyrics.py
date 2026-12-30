@@ -3,8 +3,9 @@ import requests
 import json
 import bs4
 import sys
+import os
 
-token = "2PtHXnbMH-EAIrKUGitGgN2Edg1lmsLwjvU0jDaETseU8vCPdnxhV0AyslIW_vxD"
+token = os.environ["GENIUS_TOKEN"]
 user_agent_string = (
     "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:51.0) Gecko/20100101 Firefox/51.0"
 )
@@ -68,7 +69,10 @@ def genius_get_lyrics(song_url):
     URL = str(song_url)
     response = requests.get(URL, headers={"User-Agent": user_agent_string})
     soup = bs4.BeautifulSoup(response.text, "lxml")
-    return soup.find("lyrics").text.strip()
+    lyrics = soup.find("lyrics")
+    if lyrics is None:
+        raise ValueError("lyrics element not found")
+    return lyrics.text.strip()
 
 
 def genius_get_all_lyrics_for_artist(artist):

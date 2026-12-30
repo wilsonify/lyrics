@@ -55,12 +55,22 @@ def loss_function(real, pred):
     mask = tf.cast(mask, dtype=loss_.dtype)
     loss_ *= mask
 
-    return tf.reduce_mean(loss_)
+    return tf.reduce_mean(loss_, axis=None)
 
 
 @tf.function
 @tf.autograph.experimental.do_not_convert
-def train_step(inp, targ, enc_hidden):
+def train_step(
+    inp,
+    targ,
+    enc_hidden,
+    encoder,
+    decoder,
+    loss_function,
+    optimizer,
+    target_lang,
+    batch_size,
+):
     loss = 0
 
     with tf.GradientTape() as tape:
@@ -68,7 +78,7 @@ def train_step(inp, targ, enc_hidden):
 
         dec_hidden = enc_hidden
 
-        dec_input = tf.expand_dims([graph_lang.word_index["<start>"]] * BATCH_SIZE, 1)
+        dec_input = tf.expand_dims([target_lang.word_index["<start>"]] * batch_size, 1)
 
         for t in range(1, targ.shape[1]):
             predictions, dec_hidden, _ = decoder(dec_input, dec_hidden, enc_output)  # passing enc_output to the decoder
@@ -169,7 +179,7 @@ if __name__ == "__main__":
         phone_tensor_val,
         graph_tensor_train,
         graph_tensor_val,
-    ) = train_test_split(phone_tensor, graph_tensor, test_size=0.2)
+    ) = train_test_split(phone_tensor, graph_tensor, test_size=0.2, random_state=42)
 
     print(
         len(phone_tensor_train),
@@ -225,7 +235,10 @@ if __name__ == "__main__":
         total_loss = 0
 
         for (batch, (spa, eng)) in enumerate(dataset.take(steps_per_epoch)):
-            batch_loss = train_step(spa, eng, enc_hidden)
+            batch_loss = train_step(
+                spa, eng, enc_hidden, encoder, decoder, loss_function,
+                optimizer, graph_lang, BATCH_SIZE,
+            )
             total_loss += batch_loss
 
             if batch % 100 == 0:
