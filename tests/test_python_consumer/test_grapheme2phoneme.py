@@ -1,13 +1,17 @@
 import logging
 
 import pytest
-from python_consumer import consumer
+try:
+    from python_consumer import consumer
+except ImportError:
+    consumer = None
 
 
 def test_smoke():
     print("is anything on fire?")
 
 
+@pytest.mark.legacy
 def test_reduce_to_string():
     logging.info("test_reduce_to_string")
     input = [['OW1'],
@@ -24,6 +28,7 @@ def test_reduce_to_string():
     assert output == expected_output
 
 
+@pytest.mark.legacy
 def test_grapheme2phoneme():
     logging.info("test_grapheme2phoneme")
     input = "Words are flowing out like endless rain into a paper cup"
@@ -43,6 +48,7 @@ def test_grapheme2phoneme():
     assert output == expected_output
 
 
+@pytest.mark.legacy
 def test_reduce_to_string():
     logging.info("test_reduce_to_string")
     input = "Words are flowing out like endless rain into a paper cup"

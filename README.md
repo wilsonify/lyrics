@@ -52,6 +52,7 @@ You can also generate new "Tensorflow Python" code. See comments in the file.
 python setup.py install
 python -m pytest
 ```
+`make check` excludes the legacy consumer, MuseScore/music21 and TensorFlow tests because their modules and toolchains are no longer present.
 
 # generated Beatles
 ```
