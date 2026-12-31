@@ -3,9 +3,11 @@
 Contributions are welcome, and they are greatly appreciated! Every little bit
 helps, and credit will always be given. You can contribute in the ways listed below.
 
+The project lives at <https://github.com/wilsonify/lyrics>.
+
 ## Report Bugs
 
-Report bugs using GitHub issues.
+Report bugs using GitHub issues at <https://github.com/wilsonify/lyrics/issues>.
 
 If you are reporting a bug, please include:
 
@@ -25,9 +27,11 @@ and "help wanted" is open to whoever wants to implement it.
 
 ## Write Documentation
 
-Geometry of Consumable Focus Rings Used in Plasma Etching of Thin Silicon-Oxides could always use more documentation, whether as part of the
-official Geometry of Consumable Focus Rings Used in Plasma Etching of Thin Silicon-Oxides docs, in docstrings, or even on the web in blog posts,
+`lyrics` could always use more documentation, whether as part of the
+official `lyrics` docs in `docs/`, in docstrings, or even on the web in blog posts,
 articles, and such.
+
+The documentation entry point is [docs/README.md](../../README.md).
 
 ## Submit Feedback
 
@@ -42,15 +46,17 @@ If you are proposing a feature:
 
 ## Get Started
 
-Ready to contribute? Here's how to set up `Geometry of Consumable Focus Rings Used in Plasma Etching of Thin Silicon-Oxides` for local development.
+Ready to contribute? Here's how to set up `lyrics` for local development.
 
 1. Fork the repo on GitHub.
 2. Clone your fork locally.
-3. Install your local copy into a virtualenv, e.g., using `conda`.
+3. Create a virtual environment and install the three packages with `scripts/install.sh`.
+   The full steps are in the [Developer guide](../../developer-guide.md#set-up-for-development).
 4. Create a branch for local development and make changes locally.
-5. Commit your changes and push your branch to GitHub.
-6. Submit a pull request through the GitHub website.
+5. Run the checks in the [Developer guide](../../developer-guide.md#run-the-tests).
+6. Commit your changes and push your branch to GitHub.
+7. Submit a pull request through the GitHub website.
 
 ## Code of Conduct
 
-Please note that the Geometry of Consumable Focus Rings Used in Plasma Etching of Thin Silicon-Oxides project is released with a [Contributor Code of Conduct](CONDUCT.md). By contributing to this project you agree to abide by its terms.
+Please note that the `lyrics` project is released with a [Contributor Code of Conduct](CONDUCT.md). By contributing to this project you agree to abide by its terms.

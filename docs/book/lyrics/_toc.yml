@@ -1,9 +1,1 @@
 - file: 01-intro.md
-- part: Get started
-  chapters:
-    - file: typer-cli
-  sections:
-    - file: 02-semiconductor
-- part: Tutorial
-  sections:
-    - file: tutorial/index
