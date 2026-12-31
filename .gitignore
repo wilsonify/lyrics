@@ -150,3 +150,5 @@ logs/
 .cw-settings
 
 _build/
+# Jupyter Book cache
+.jupyter_cache/
